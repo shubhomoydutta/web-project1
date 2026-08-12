@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Local Shop - Fresh Finds, Best Price</title>
+
+    <!-- Tailwind CSS for modern design -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../HTML_firstproject/style.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        .no-scrollbar::-webkit-scrollbar { height: 6px; }
+        .no-scrollbar::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- Header -->
+    <header class="bg-white sticky top-0 z-40 shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-black text-emerald-600 tracking-tight">The Local Shop</h1>
+                <p class="text-xs text-gray-500 font-medium tracking-wide uppercase">Fresh Finds, Best Price</p>
+            </div>
+            <a href="#cart-section" class="relative bg-emerald-50 text-emerald-700 p-3 rounded-full hover:bg-emerald-100 transition duration-300">
+                <i class="fa-solid fa-basket-shopping text-xl"></i>
+                <span id="cart-count" class="absolute -top-1 -right-1 bg-rose-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full font-bold">0</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[75vh] flex items-center justify-center bg-gray-900 overflow-hidden">
+        <img src="https://plus.unsplash.com/premium_photo-1683121271931-669e09a55414?q=80&w=1170&auto=format&fit=crop" 
+             alt="Hero Image" class="absolute inset-0 w-full h-full object-cover opacity-60">
+        <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-900/40 to-transparent"></div>
+        <div class="relative z-10 text-center px-4 max-w-3xl mx-auto text-white">
+            <h2 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4">Welcome to <span class="text-emerald-400">The Local Shop</span></h2>
+            <p class="text-lg md:text-xl text-gray-200 mb-8 font-medium">Fresh Finds, Best Price. Premium quality products delivered straight to your doorstep.</p>
+            <a href="#products-section" class="inline-block bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-8 py-4 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+                Shop Now <i class="fa-solid fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Products Carousel Section -->
+    <section id="products-section" class="py-16 max-w-7xl mx-auto px-4">
+        <h3 class="text-3xl font-bold tracking-tight text-gray-900 mb-8">Featured Products</h3>
+        
+        <div id="product-carousel" class="flex gap-6 overflow-x-auto pb-6 snap-x snap-mandatory no-scrollbar">
+            <!-- Product 1 -->
+            <div class="min-w-[280px] sm:min-w-[320px] bg-white rounded-2xl border border-gray-100 p-4 snap-start shadow-sm">
+                <img src="https://i.ibb.co/ycSS4D3t/17820185655937907385466670664629.jpg" class="w-full h-64 object-cover rounded-xl mb-4">
+                <h4 class="font-bold text-lg text-gray-900">Premium Item A</h4>
+                <p class="text-emerald-600 font-extrabold text-xl mb-4">699</p>
+                <button onclick="addToCart(1, 'Premium Item A', 699)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl transition">
+                    Add to Cart
+                </button>
+            </div>
+            <!-- Product 2 -->
+            <div class="min-w-[280px] sm:min-w-[320px] bg-white rounded-2xl border border-gray-100 p-4 snap-start shadow-sm">
+                <img src="https://i.ibb.co/DgzMmV4j/17820187038757796990160533360771.jpg" class="w-full h-64 object-cover rounded-xl mb-4">
+                <h4 class="font-bold text-lg text-gray-900">Premium Item B</h4>
+                <p class="text-emerald-600 font-extrabold text-xl mb-4">299</p>
+                <button onclick="addToCart(2, 'Premium Item B', 299)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl transition">
+                    Add to Cart
+                </button>
+            </div>
+            <!-- Product 3 -->
+            <div class="min-w-[280px] sm:min-w-[320px] bg-white rounded-2xl border border-gray-100 p-4 snap-start shadow-sm">
+                <img src="https://i.ibb.co/ZpJYb264/17820188407974454691210150758409.jpg" class="w-full h-64 object-cover rounded-xl mb-4">
+                <h4 class="font-bold text-lg text-gray-900">Premium Item C</h4>
+                <p class="text-emerald-600 font-extrabold text-xl mb-4">899</p>
+                <button onclick="addToCart(3, 'Premium Item C', 899)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl transition">
+                    Add to Cart
+                </button>
+            </div>
+            <!-- Product 4 -->
+            <div class="min-w-[280px] sm:min-w-[320px] bg-white rounded-2xl border border-gray-100 p-4 snap-start shadow-sm">
+                <img src="https://i.ibb.co/Y4Xrzbnn/17820189403311728077091668914288.jpg" class="w-full h-64 object-cover rounded-xl mb-4">
+                <h4 class="font-bold text-lg text-gray-900">Premium Item D</h4>
+                <p class="text-emerald-600 font-extrabold text-xl mb-4">599</p>
+                <button onclick="addToCart(4, 'Premium Item D', 599)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl transition">
+                    Add to Cart
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Cart & Checkout Section -->
+    <section id="cart-section" class="py-12 bg-gray-100 border-t border-gray-200">
+        <div class="max-w-4xl mx-auto px-4">
+            <h3 class="text-2xl font-bold mb-6 text-gray-900"><i class="fa-solid fa-shopping-bag text-emerald-600"></i> Your Selected Items</h3>
+
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 mb-8">
+                <div id="empty-cart-msg" class="text-center py-8 text-gray-500">Your cart is empty. Add products above to start.</div>
+                <div id="cart-items-container" class="divide-y divide-gray-100 hidden"></div>
+                <div id="cart-summary" class="mt-6 pt-4 border-t border-gray-200 flex justify-between items-center hidden">
+                    <span class="text-lg font-bold">Grand Total:</span>
+                    <span id="cart-total-price" class="text-2xl font-black text-emerald-600">$0.00</span>
+                </div>
+            </div>
+
+            <!-- On-Screen Status Alert Box -->
+            <div id="status-message" class="hidden mb-6 p-4 rounded-xl font-medium text-center"></div>
+
+            <!-- Checkout Form -->
+            <div id="checkout-form-container" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 hidden">
+                <h4 class="text-xl font-bold mb-4 text-gray-900 pb-3 border-b">Complete Your Order</h4>
+                
+                <!-- Pointed straight to FormSubmit API with your exact target email -->
+                <form id="order-form" action="https://formsubmit.co/ajax/torondutta@gmail.com" method="POST" onsubmit="handlePlaceOrder(event)" class="space-y-4">
+                    <!-- Form Control Settings -->
+                    <input type="hidden" name="_subject" value="New Order Placed - The Local Shop">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+                    
+                    <!-- Dynamic Hidden Inputs packed via JS -->
+                    <input type="hidden" id="hidden-cart-items" name="Items_Ordered">
+                    <input type="hidden" id="hidden-cart-total" name="Grand_Total_Amount">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Full Name *</label>
+                            <input type="text" name="Customer_Name" required class="w-full px-4 py-2.5 rounded-xl border bg-gray-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Phone Number *</label>
+                            <input type="tel" name="Phone_Number" required class="w-full px-4 py-2.5 rounded-xl border bg-gray-50">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Email Address *</label>
+                            <input type="email" name="Customer_Email" required class="w-full px-4 py-2.5 rounded-xl border bg-gray-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Expected Delivery Date *</label>
+                            <input type="date" name="Expected_Delivery_Date" required class="w-full px-4 py-2.5 rounded-xl border bg-gray-50">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Full Shipping Address *</label>
+                        <textarea name="Shipping_Address" rows="3" required class="w-full px-4 py-2.5 rounded-xl border bg-gray-50"></textarea>
+                    </div>
+                    <div class="bg-emerald-50 rounded-xl p-4 flex items-start gap-3 border border-emerald-100">
+                        <input type="checkbox" name="Payment_Method" value="Cash On Delivery" checked required class="mt-1 scale-125">
+                        <label class="font-bold text-emerald-900 text-sm">Cash on Delivery Option</label>
+                    </div>
+                    <button type="submit" id="submit-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl text-lg">
+                        Place Order
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-6 text-center text-sm">
+        <p class="text-white font-bold">The Local Shop &copy; 2026</p>
+    </footer>
+
+    <!-- WhatsApp Floating Action Button -->
+    <a href="https://wa.me/9999999999" target="_blank" class="fixed bottom-6 right-6 bg-emerald-500 p-4 rounded-full shadow-2xl text-white w-14 h-14 flex items-center justify-center z-50">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Application Script Logic -->
+    <script>
+        let cart = [];
+
+        // Add Product Entry inside local object array
+        function addToCart(id, name, price) {
+            const existing = cart.find(i => i.id === id);
+            if (existing) { existing.quantity += 1; } 
+            else { cart.push({ id, name, price, quantity: 1 }); }
+            updateCartUI();
+        }
+
+        // Handle item counter parameters inside checkout dashboard
+        function changeQuantity(id, step) {
+            const idx = cart.findIndex(i => i.id === id);
+            if (idx !== -1) {
+                cart[idx].quantity += step;
+                if (cart[idx].quantity <= 0) cart.splice(idx, 1);
+                updateCartUI();
+            }
+        }
+
+        // Render reactive UI structure dynamically
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            let totalQty = 0, totalPrice = 0;
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                document.getElementById('empty-cart-msg').classList.remove('hidden');
+                document.getElementById('cart-items-container').classList.add('hidden');
+                document.getElementById('cart-summary').classList.add('hidden');
+                document.getElementById('checkout-form-container').classList.add('hidden');
+                document.getElementById('cart-count').innerText = '0';
+                return;
+            }
+
+            document.getElementById('empty-cart-msg').classList.add('hidden');
+            document.getElementById('cart-items-container').classList.remove('hidden');
+            document.getElementById('cart-summary').classList.remove('hidden');
+            document.getElementById('checkout-form-container').classList.remove('hidden');
+
+            cart.forEach(item => {
+                totalQty += item.quantity;
+                totalPrice += (item.price * item.quantity);
+                const row = document.createElement('div');
+                row.className = "flex justify-between items-center py-4";
+                row.innerHTML = `
+                    <div class="flex-1"><h5 class="font-bold text-gray-900">${item.name}</h5><p class="text-sm text-gray-500">$${item.price.toFixed(2)}</p></div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="changeQuantity(${item.id}, -1)" class="w-8 h-8 bg-gray-100 rounded font-bold text-gray-700 hover:bg-gray-200 transition">-</button>
+                        <span class="font-bold text-gray-900">${item.quantity}</span>
+                        <button onclick="changeQuantity(${item.id}, 1)" class="w-8 h-8 bg-gray-100 rounded font-bold text-gray-700 hover:bg-gray-200 transition">+</button>
+                    </div>
+                    <div class="text-right font-bold w-20 text-gray-900">$${(item.price * item.quantity).toFixed(2)}</div>
+                `;
+                container.appendChild(row);
+            });
+
+            document.getElementById('cart-count').innerText = totalQty;
+            document.getElementById('cart-total-price').innerText = `$${totalPrice.toFixed(2)}`;
+            
+            // Format data variables explicitly for email dispatch layout tracking 
+            document.getElementById('hidden-cart-items').value = cart.map(i => `${i.name} (Qty: ${i.quantity} | Total: $${(i.price * i.quantity).toFixed(2)})`).join('\n');
+            document.getElementById('hidden-cart-total').value = `$${totalPrice.toFixed(2)}`;
+        }
+
+        // Submit structural event hook handling async background transactions
+        function handlePlaceOrder(event) {
+            event.preventDefault();
+            const form = document.getElementById('order-form');
+            const submitBtn = document.getElementById('submit-btn');
+            const statusMsg = document.getElementById('status-message');
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Processing Order...";
+
+            // Send payload seamlessly via standard fetch promises API
+            fetch(form.action, {
+                method: form.method,
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            })
+            .then(response => {
+                // Instantly inject on-screen notification (No popup loops)
+                statusMsg.className = "mb-6 p-6 rounded-xl font-medium text-center bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-sm";
+                statusMsg.innerHTML = `
+                    <i class="fa-solid fa-circle-check text-2xl text-emerald-600 mb-1"></i><br>
+                    <span class="text-xl font-bold">Order Successfully Placed!</span>
+                    <p class="text-sm text-emerald-700 font-normal mt-1">The order details have been sent safely to <strong>torondutta@gmail.com</strong>.</p>
+                `;
+                statusMsg.classList.remove('hidden');
+                
+                // Clear state structures seamlessly
+                cart = [];
+                updateCartUI();
+                form.reset();
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Place Order";
+                statusMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            })
+            .catch(error => {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Place Order";
+                console.error("Transmission interruption trace:", error);
+            });
+        }
+    </script>
+</body>
+</html>
